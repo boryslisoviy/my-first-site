@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мій перший JS</title>
+    <style>
+        h1 { display: flex; justify-content: center; }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Test</h1>
+    <h2>Добавить Игрока</h2>
+    <input type = "text" id = "playerInput" placeholder = "Имя Игрока">
+    <button id = "addButton">Добавить</button>
+    <div id = "teamList"></div>
+    <script>
+    let players = []
+    let saved = localStorage.getItem('myTeam');
+    if (saved !== null) {
+        players = JSON.parse(saved); }
+    let button = document.getElementById('addButton');
+    let div = document.getElementById('teamList');
+    let input = document.getElementById('playerInput');
+    function renderPlayers () {
+        div.innerHTML = '';
+        for (let i = 0; i < players.length; i++) {
+            div.innerHTML = div.innerHTML + '<p>' + players[i] + ' <button onclick="deletePlayer(' + i + ')">Удалить</button></p>'; } }
+    function deletePlayer(index) {
+        players.splice(index, 1);
+        localStorage.setItem('myTeam', JSON.stringify(players)); 
+        renderPlayers();
+    }
+    button.addEventListener('click', function() {
+         let text = input.value;
+         players.push(text.trim()); localStorage.setItem('myTeam', JSON.stringify(players));
+         renderPlayers();
+         input.value = ''; });
+    renderPlayers();
+    </script>
+</body>
+</html>  

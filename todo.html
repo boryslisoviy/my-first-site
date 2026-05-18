@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang ="ru">
+<head> 
+    <meta charset="UTF-8">
+    <title>Список задач</title>
+    <style>
+        body {background-color: #444;}
+        .done {
+            text-decoration: line-through;
+        }
+        p {
+            background-color: white;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        h1 {
+            color: white;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Список задач</h1>
+    <input type ="text" id ="newTask" placeholder="Новая задача">
+    <button id="addButton">Добавить</button>
+    <div id="taskList"></div>
+    <script>
+        let tasks = []
+        let saved = localStorage.getItem('myTasks')
+        if (saved !== null){
+            tasks = JSON.parse(saved);
+        }
+        let button = document.getElementById('addButton');
+        let div = document.getElementById('taskList');
+        let input = document.getElementById('newTask');
+        function renderTasks () {
+            div.innerHTML = '';
+            for (let i = 0; i < tasks.length; i++) {
+                let classAttr = '';
+                if (tasks[i].done) {
+                    classAttr = ' class="done"';
+                } 
+                div.innerHTML = div.innerHTML + '<p' + classAttr + '>' + tasks[i].text + '<button onclick="toggleTask(' + i + ')">Выполнено</button> <button onclick="deleteTask(' + i + ')">Удалить</button></p>'; 
+            }
+        }
+        function deleteTask(index) {
+            tasks.splice(index, 1);
+            localStorage.setItem('myTasks', JSON.stringify(tasks));
+            renderTasks();
+        }
+        function toggleTask(index) {
+            tasks[index].done = !tasks[index].done;
+            localStorage.setItem('myTasks', JSON.stringify(tasks));
+            renderTasks();
+        }
+        button.addEventListener('click', function() {
+            let text = input.value;
+            let task = {
+                text: text.trim(),
+                done: false
+            };
+            tasks.push(task);
+            localStorage.setItem('myTasks', JSON.stringify(tasks));
+            renderTasks();
+            input.value = ''; 
+        });
+        renderTasks();
+    </script>
+</body>
+</html>

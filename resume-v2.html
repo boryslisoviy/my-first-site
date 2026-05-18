@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Резюме-V2</title>
+    <style>
+         body { background-color: lightgreen; font-family: CutOutOFFont, quacker; margin: 0; }
+         h1 { color: white; background-color: darkblue; padding: 20px; margin-bottom: 30px; }
+         th { background-color: gray; color: white; }
+         table { border-collapse: collapse; }
+         th, td { border: 1px solid black; padding: 10px; }
+         img { border: 3px solid darkblue; margin-top: 15px; }
+         .about-text { color: darkslategray; font-size: 18px; }
+         .club-text { color: darkblue; font-weight: bold; }
+         .club-block { background-color: white; padding: 15px; margin-top: 20px; border: 2px solid darkblue; display: flex; justify-content: space-between; align-items: center; }
+         .highlight { color: orange; font-weight: bold; }
+         a { color: darkblue; text-decoration: none; font-weight: bold; background-color: white; padding: 10px 20px; border: 2px solid darkblue; border-radius: 5px; }
+         a:hover { color: white; background-color: darkblue; }
+         .skills-container { display: flex; justify-content: space-around; align-items: center; margin: 20px 0; gap: 15px; }
+         .skill-card { background-color: white; border: 2px solid darkblue; border-radius: 10px; padding: 20px; text-align: center; width: 100px; }
+    </style>
+</head>
+<body>
+    <h1>Боря</h1>
+    <h2>Мои цели и навыки</h2>
+    <h3>Мои цели на год</h3>
+    <ol>
+       <li>Научится программированию</li>
+       <li>Начать заробатывать самому</li>
+       <li>Набрать лютую форму в футболе</li>
+    </ol>
+    <h3>Мои навыки</h3>
+    <ul>
+       <li>Отличное умение играть футбол</li>
+       <li>Хорошо разбираюсь в ПК</li>
+       <li>Быстро ловлю понимание</li>
+    </ul>
+    <h3>Мои скиллы</h3>
+    <div class="skills-container">
+         <div class="skill-card">
+              <h4>Скорость</h4>
+              <p>95/100</p>
+         </div>
+         <div class="skill-card">
+              <h4>Удар</h4>
+              <p>90/100</p>
+         </div>
+         <div class="skill-card">
+              <h4>Пас</h4>
+              <p>88/100</p>
+         </div>
+    </div>
+ 
+    <h2>Обо мне</h2>
+    <p class="about-text">Я Борис Борисович, мне 16 лет. День рождения у меня 15 февраля.<br>Я всегда хотел быть футболистом, но из-за численных травм начал<br>сомневатся в себе.</p>
+    <p class="club-text">Я играю в футбольном клубе <span class="highlight">Шахтер Донецк</span>.</p>
+    <div class="club-block">
+        <p><img src="shakhtar.png" alt="Эмблема клуба"></p>
+        <a href="https://shakhtar.com">САЙТ КЛУБА</a>
+    </div>
+    <h3>РАСПИСАНИЕ НА НЕДЕЛЮ</h3>
+    <table>
+         <tr>
+             <th>ПН-ПТ</th>
+             <th>СБ-ВС</th>
+         </tr>
+         <tr>
+             <td>Учеба</td>
+             <td>Село</td>
+         </tr>
+         <tr>
+             <td>Зал</td>
+             <td>Помощь родителям</td>
+         </tr>
+         <tr>
+             <td>Покупки</td>
+             <td>Отдых</td>
+         </tr>
+    </table>
+</body>
+</html>
